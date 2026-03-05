@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Playfair Display - Display font */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Plus Jakarta Sans - Body font */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Bhavi Coaching Academy — Deep Navy + Saffron Gold */
+    /* background: near-white warm paper */
+    --background: 0.98 0.005 85;
+    /* foreground: deep navy */
+    --foreground: 0.18 0.04 265;
+
+    /* card: crisp white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 265;
+
+    /* popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 265;
+
+    /* primary: deep navy blue */
+    --primary: 0.25 0.09 265;
+    --primary-foreground: 0.99 0 0;
+
+    /* secondary: soft navy tint */
+    --secondary: 0.94 0.015 265;
+    --secondary-foreground: 0.25 0.09 265;
+
+    /* muted: light warm grey */
+    --muted: 0.96 0.008 85;
+    --muted-foreground: 0.5 0.025 265;
+
+    /* accent: saffron gold */
+    --accent: 0.78 0.165 65;
+    --accent-foreground: 0.12 0.04 265;
+
+    /* gold: brighter saffron for highlights */
+    --gold: 0.72 0.19 65;
+    --gold-foreground: 0.1 0.04 265;
+
+    /* destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 265;
+    --input: 0.9 0.01 265;
+    --ring: 0.25 0.09 265;
+
+    /* Charts */
+    --chart-1: 0.72 0.19 65;
+    --chart-2: 0.55 0.15 265;
+    --chart-3: 0.45 0.1 200;
+    --chart-4: 0.68 0.18 140;
+    --chart-5: 0.6 0.22 30;
+
+    /* Sidebar */
+    --sidebar: 0.98 0.005 85;
+    --sidebar-foreground: 0.18 0.04 265;
+    --sidebar-primary: 0.25 0.09 265;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.94 0.015 265;
+    --sidebar-accent-foreground: 0.25 0.09 265;
+    --sidebar-border: 0.88 0.015 265;
+    --sidebar-ring: 0.25 0.09 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-navy {
+    background-color: oklch(0.2 0.07 265);
+  }
+
+  .text-navy {
+    color: oklch(0.2 0.07 265);
+  }
+
+  .bg-navy-deep {
+    background-color: oklch(0.15 0.06 265);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.15 0.07 265) 0%,
+      oklch(0.22 0.09 270) 50%,
+      oklch(0.18 0.06 260) 100%
+    );
+  }
+
+  .gradient-accent {
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.19 65) 0%,
+      oklch(0.65 0.22 55) 100%
+    );
+  }
+
+  .section-divider {
+    clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 100%);
+  }
+
+  .section-divider-reverse {
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px oklch(0.2 0.07 265 / 0.15);
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+  }
+}
